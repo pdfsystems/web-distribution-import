@@ -1026,11 +1026,16 @@ def import_style(data):
             style['selling_unit_id'] = code_yard_id
         elif data['UNIT^OF^MEASURE'][0] == 'M':
             style['selling_unit_id'] = code_meter_id
-        elif data['UNIT^OF^MEASURE'].strip() == 'EACH':
+        elif data['UNIT^OF^MEASURE'].strip() in ['EACH','CACH']:
             style['selling_unit_id'] = code_each_id
-        elif pattern_valid_unit.match(data['UNIT^OF^MEASURE']):
-            # In the future, this should be modified to automatically create the unit of measure
-            pass
+        elif data['UNIT^OF^MEASURE'].strip() == 'BOX':
+            style['selling_unit_id'] = 14124
+        elif data['UNIT^OF^MEASURE'].strip() == 'PAIR':
+            style['selling_unit_id'] = 14125
+        elif data['UNIT^OF^MEASURE'].strip() == 'ROLL':
+            style['selling_unit_id'] = 14123
+        elif data['UNIT^OF^MEASURE'].strip() == 'DR':
+            style['selling_unit_id'] = 14126
 
     if 'selling_unit_id' not in style:
         style['selling_unit_id'] = code_unknown_unit_id
@@ -1040,11 +1045,16 @@ def import_style(data):
             style['mill_unit_id'] = code_yard_id
         elif data['MILLS^UNIT OF^MEAS'][0] == 'M':
             style['mill_unit_id'] = code_meter_id
-        elif data['MILLS^UNIT OF^MEAS'].strip() == 'EACH':
+        elif data['MILLS^UNIT OF^MEAS'].strip() in ['EACH','CACH']:
             style['mill_unit_id'] = code_each_id
-        elif pattern_valid_unit.match(data['MILLS^UNIT OF^MEAS']):
-            # In the future, this should be modified to automatically create the unit of measure
-            pass
+        elif data['MILLS^UNIT OF^MEAS'].strip() == 'BOX':
+            style['mill_unit_id'] = 14124
+        elif data['MILLS^UNIT OF^MEAS'].strip() == 'PAIR':
+            style['mill_unit_id'] = 14125
+        elif data['MILLS^UNIT OF^MEAS'].strip() == 'ROLL':
+            style['mill_unit_id'] = 14123
+        elif data['MILLS^UNIT OF^MEAS'].strip() == 'DR':
+            style['mill_unit_id'] = 14126
 
     if 'mill_unit_id' not in style:
         style['mill_unit_id'] = code_unknown_unit_id
